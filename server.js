@@ -3,10 +3,11 @@ const path = require("path")
 
 const app = express()
 
-app.use(express.static(__dirname))
+app.set("view engine","ejs")
+app.set("views", path.join(__dirname,"views"))
 
 app.get("/", (req,res)=>{
-    res.sendFile(path.join(__dirname,"index.html"))
+    res.render("index")
 })
 
 app.listen(3000, ()=>{
